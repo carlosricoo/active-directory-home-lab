@@ -43,20 +43,33 @@ foreach ($name in $names) {
     }
 
     try {
-        New-ADUser `
-            -Name $username `
-            -GivenName $first `
-            -Surname $last `
-            -DisplayName "$first $last" `
-            -SamAccountName $username `
-            -UserPrincipalName "$username@$($domain.DNSRoot)" `
-            -AccountPassword $password `
-            -ChangePasswordAtLogon $true `
-            -Path $ouPath `
-            -Enabled $true `
-            -ErrorAction Stop
+    New-ADUser `
+        -Name $username `
+        -GivenName $first `
+        -Surname $last `
+        -DisplayName "$first $last" `
+        -SamAccountName $username `
+        -UserPrincipalName "$username@$($domain.DNSRoot)" `
+        -Path $ouPath `
+        -Enabled $false `
+        -ErrorAction Stop
 
-        Write-Host "Created user: $username" -ForegroundColor Green
+    Set-ADAccountPassword `
+        -Identity $username `
+        -Reset `
+        -NewPassword $password `
+        -ErrorAction Stop
+
+    Set-ADUser `
+        -Identity $username `
+        -ChangePasswordAtLogon $true `
+        -ErrorAction Stop
+
+    Enable-ADAccount `
+        -Identity $username `
+        -ErrorAction Stop
+
+    Write-Host "Created user: $username" -ForegroundColor Green
     }
     catch {
         Write-Warning "Failed to create ${username}: $_"
