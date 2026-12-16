@@ -186,6 +186,36 @@ Existing accounts are intentionally not modified by the script, including disabl
 
 *Figure 5 — Successful user provisioning and duplicate account prevention.*
 
+## Domain Join and Authentication
+
+The Windows 10 Pro workstation was joined to the `mydomain.com` Active Directory domain.
+
+The workstation was registered as `CLIENTE01` and became visible in the Computers container within Active Directory Users and Computers (ADUC).
+
+![Domain-joined workstation](images/domain-computer.png)
+
+*Figure 6 — CLIENTE01 registered in Active Directory.*
+
+### Centralized User Management
+
+The provisioned domain accounts are organized within the `_USERS` Organizational Unit.
+
+This centralized structure allows administrators to manage user accounts and authentication through Active Directory.
+
+![Active Directory users](images/ad-users.png)
+
+*Figure 7 — User accounts provisioned during the initial lab implementation.*
+
+### Authentication Validation
+
+Domain membership and user authentication were verified through PowerShell using the `whoami` and `Get-CimInstance Win32_ComputerSystem` commands.
+
+The results confirmed that the CLIENTE01 workstation belongs to the mydomain.com domain and that the user was authenticated using a domain account.
+
+![Domain authentication validation](images/domain-validation.png)
+
+*Figure 8 — Successful domain membership and user authentication validation.*
+
 ## Troubleshooting
 
 ## Validation and Results
