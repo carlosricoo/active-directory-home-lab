@@ -218,6 +218,66 @@ The results confirmed that the CLIENTE01 workstation belongs to the mydomain.com
 
 ## Troubleshooting
 
+Several technical issues were encountered during the implementation of the lab. Each issue provided an opportunity to practice troubleshooting and improve the environment.
+
+| Issue | Diagnosis | Resolution |
+|---|---|---|
+| PowerShell could not locate names.txt | Incorrect relative file path | Implemented `$PSScriptRoot` |
+| Duplicate Organizational Unit | The script attempted to create an existing OU | Added an OU existence check |
+| Client unable to resolve DNS names | DHCP option 006 distributed an APIPA address as the DNS server | Configured the internal DNS server at 172.16.0.1 |
+| External DNS resolution failure | Unresponsive IPv6 DNS forwarders | Configured working IPv4 DNS forwarders |
+| Unable to join the domain | Windows 10 Home does not support Active Directory domain join | Replaced Windows 10 Home with Windows 10 Pro |
+| PowerShell password configuration failure | User objects were created, but password configuration returned an access denied error | Separated account creation, password configuration and account activation |
+| Duplicate user accounts on script re-execution | Existing accounts needed to be detected | Implemented a username existence check |
+
+### Troubleshooting Tools
+
+The following commands were used to diagnose and validate the environment:
+
+- `ipconfig /all`
+- `ipconfig /renew`
+- `ipconfig /flushdns`
+- `ping`
+- `nslookup`
+- `whoami`
+- `whoami /groups`
+- `Get-ADUser`
+- `Get-ADOrganizationalUnit`
+- `Get-CimInstance Win32_ComputerSystem`
+
+### Key Troubleshooting Lessons
+
+- Successful IP connectivity does not necessarily indicate successful DNS resolution.
+- Domain clients must use a DNS server capable of resolving Active Directory records.
+- Account creation and password configuration can fail independently.
+- Proper error handling and validation improve the reliability of administrative automation.
+
 ## Validation and Results
 
-## References
+The lab successfully demonstrated the integration of essential Windows infrastructure and identity management services.
+
+| Validation Test | Result |
+|---|---|
+| Active Directory forest deployment | Passed |
+| Organizational Unit creation | Passed |
+| Administrative account configuration | Passed |
+| DHCP address allocation | Passed |
+| Internet connectivity through NAT | Passed |
+| Internal DNS resolution | Passed |
+| External DNS resolution | Passed |
+| PowerShell user provisioning with the revised script | Passed |
+| Duplicate account prevention | Passed |
+| Windows workstation domain join | Passed |
+| Domain user authentication | Passed |
+
+### Limitations and Future Improvements
+
+This environment was designed for educational purposes rather than production deployment.
+
+Potential improvements include:
+
+- Group Policy Objects (GPO) configuration.
+- Security auditing and Windows Event Log analysis.
+- Role-based access control and least privilege.
+- Integration with a SIEM solution.
+- Recovery of accounts left disabled after partial provisioning failures.
