@@ -95,6 +95,50 @@ A dedicated administrative user was created and added to the Domain Admins group
 
 *Figure 2 — Creation of the administrative Organizational Unit.*
 
+### 3. Routing and Remote Access (RRAS)
+
+Routing and Remote Access Services (RRAS) was configured to provide internet connectivity to the internal network through Network Address Translation (NAT).
+
+The Domain Controller uses two network interfaces:
+
+- External interface: connected to the internet through VirtualBox NAT.
+- Internal interface: connected to the isolated lab network.
+
+This configuration allows the Windows workstation to access external networks through the Windows Server.
+
+![RRAS configuration](images/rras-configuration.png)
+
+*Figure 3 — Routing and Remote Access configuration.*
+
+### 4. DHCP Server Configuration
+
+The DHCP Server role was installed and authorized in Active Directory to automatically distribute network configurations to client machines.
+
+| Parameter | Configuration |
+|---|---|
+| Scope | 172.16.0.0/24 |
+| Start IP | 172.16.0.100 |
+| End IP | 172.16.0.200 |
+| Subnet Mask | 255.255.255.0 |
+| Default Gateway | 172.16.0.1 |
+| DNS Server | 172.16.0.1 |
+| DNS Domain | mydomain.com |
+
+![DHCP scope configuration](images/dhcp-scope.png)
+
+*Figure 4 — DHCP scope and IP address range configuration.*
+
+### 5. DNS Server Configuration
+
+The DNS service provides internal name resolution for the Active Directory domain and external name resolution through DNS forwarders.
+
+The following DNS forwarders were configured:
+
+- Google Public DNS: 8.8.8.8
+- Cloudflare DNS: 1.1.1.1
+
+The configuration was validated using the nslookup command from the client workstation.
+
 ## PowerShell Automation
 
 ## Troubleshooting
