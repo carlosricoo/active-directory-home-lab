@@ -141,6 +141,51 @@ The configuration was validated using the nslookup command from the client works
 
 ## PowerShell Automation
 
+A PowerShell script was developed and adapted from the original lab tutorial to automate bulk user provisioning in Active Directory.
+
+The script reads a list of names from a text file, generates usernames, and creates standard domain accounts within the `_USERS` Organizational Unit.
+
+### Script Features
+
+- Automatic Organizational Unit verification and creation.
+- Script-relative file paths using `$PSScriptRoot`.
+- Automatic username generation.
+- Secure password input without hardcoded credentials.
+- Duplicate account detection.
+- Mandatory password change at first logon.
+- Exception handling and execution feedback.
+
+### User Provisioning Workflow
+
+1. Read names from the input file.
+2. Verify the target Organizational Unit.
+3. Check whether the user already exists.
+4. Create the account in a disabled state.
+5. Configure the temporary password.
+6. Require a password change at first logon.
+7. Enable the account.
+
+### Script Files
+
+- [create-users.ps1](scripts/create-users.ps1)
+- [names.txt](scripts/names.txt)
+
+### Execution
+
+Run the following command from the scripts directory using an authorized Active Directory administrative account:
+
+`.\create-users.ps1`
+
+### Validation
+
+The revised script successfully created and enabled a new domain account. A subsequent execution confirmed that existing accounts were skipped without duplication.
+
+Existing accounts are intentionally not modified by the script, including disabled accounts.
+
+![PowerShell automation validation](images/powershell-validation.png)
+
+*Figure 5 — Successful user provisioning and duplicate account prevention.*
+
 ## Troubleshooting
 
 ## Validation and Results
