@@ -75,6 +75,26 @@ The lab consists of two virtual machines running on Oracle VirtualBox: a Windows
 
 ## Implementation
 
+### 1. Active Directory Domain Services (AD DS)
+
+The Active Directory Domain Services role was installed on Windows Server 2019. The server was then promoted to a Domain Controller by creating a new forest with the root domain name `mydomain.com`.
+
+This configuration enables centralized authentication and management of users, computers, and domain resources.
+
+![Active Directory forest deployment](images/ad-domain-forest.png)
+
+*Figure 1 — Creation of a new Active Directory forest.*
+
+### 2. Organizational Units and Administrative Accounts
+
+An Organizational Unit (OU) named `_ADMINS` was created to organize administrative accounts.
+
+A dedicated administrative user was created and added to the Domain Admins group for domain management tasks within the lab.
+
+![Administrative Organizational Unit](images/ad-organizational-unit.png)
+
+*Figure 2 — Creation of the administrative Organizational Unit.*
+
 ## PowerShell Automation
 
 ## Troubleshooting
