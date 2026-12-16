@@ -29,6 +29,21 @@ The lab focuses on domain administration, network services, user management, Pow
 
 ## Network Topology
 
+```mermaid
+flowchart TD
+    A([Internet]) --> B[VirtualBox NAT]
+    B --> C[External NIC: 10.0.2.15]
+
+    subgraph DC[Windows Server - Domain Controller]
+        C --> D[mydomain.com]
+        D --- E[AD DS / DNS / DHCP / RRAS-NAT]
+        D --> F[Internal NIC: 172.16.0.1]
+    end
+
+    F --> G[Internal Network: 172.16.0.0/24]
+    G --> H[Windows 10 - Domain Joined]
+```
+
 ## Lab Environment
 
 ## Implementation
